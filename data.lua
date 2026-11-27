@@ -56,19 +56,20 @@ local coal_bacteria_recipe = {
     {icon = "__Gleba-more-bacteria__/graphics/icons/coal-bact-64.png", icon_size = 64},
   },
   subgroup = "paulsmod-bacterial-cultures",
-  categories = {"organic"},
+  categories = {"organic","crafting-with-fluid"},
   enabled = false,
-  energy_required = 4,
+  energy_required = 1,
   surface_conditions = {
-    {property = "pressure", min = 4000, max = 4000},
+    {property = "pressure", min = 2000, max = 2000},
   },
-  ingredients = {
-    {type = "item", name = "coal-bacteria", amount = 1},
-    {type = "item", name = "bioflux", amount = 1},
-    {type = "fluid", name = "sulfuric-acid", amount = 5},
+    ingredients = {
+    {type = "item", name = "tungsten-ore", amount = 20},
+    {type = "item", name = "jelly", amount = 6},
+    {type = "fluid", name = "sulfuric-acid", amount = 1},
   },
   results = {
-    {type = "item", name = "coal-bacteria", amount = 4},
+    {type = "item", name = "coal-bacteria", amount = 1, independent_probability = 0.1,reset_freshness_on_craft = true,},
+    {type = "item", name = "spoilage", amount = 4},
   },
   order="aa",
   allow_productivity = true
@@ -85,18 +86,17 @@ local coal_bacteria_cultivation_recipe = {
   subgroup = "paulsmod-bacterial-cultures",
   categories = {"organic"},
   enabled = false,
-  energy_required = 1,
+  energy_required = 4,
   surface_conditions = {
-    {property = "pressure", min = 2000, max = 2000},
+    {property = "pressure", min = 4000, max = 4000},
   },
   ingredients = {
-    {type = "item", name = "tungsten-ore", amount = 20},
-    {type = "item", name = "jelly", amount = 6},
-    {type = "fluid", name = "sulfuric-acid", amount = 1},
+    {type = "item", name = "coal-bacteria", amount = 1},
+    {type = "item", name = "bioflux", amount = 1},
+    {type = "fluid", name = "sulfuric-acid", amount = 5},
   },
   results = {
-    {type = "item", name = "coal-bacteria", amount = 1, independent_probability = 0.1},
-    {type = "item", name = "spoilage", amount = 4},
+    {type = "item", name = "coal-bacteria", amount = 4,reset_freshness_on_craft = true,},
   },
   order="bb",
   allow_productivity = true
@@ -110,7 +110,7 @@ local wood_fungus_kickstart_recipe = {
     {icon = "__Gleba-more-bacteria__/graphics/icons/wood-fungus-64.png", icon_size = 64},
   },
   subgroup = "paulsmod-bacterial-cultures",
-  categories = {"organic"},
+  categories = {"organic","crafting"},
   enabled = false,
   energy_required = 1,
   surface_conditions = {
@@ -121,7 +121,7 @@ local wood_fungus_kickstart_recipe = {
     {type = "item", name = "jelly", amount = 6},
   },
   results = {
-    {type = "item", name = "wood-fungus", amount = 1, independent_probability = 0.1},
+    {type = "item", name = "wood-fungus", amount = 1, independent_probability = 0.1,reset_freshness_on_craft = true,},
     {type = "item", name = "spoilage", amount = 4},
   },
   order="cc",
@@ -148,7 +148,7 @@ local wood_fungus_cultivation_recipe = {
     {type = "item", name = "wood", amount = 4},
   },
   results = {
-    {type = "item", name = "wood-fungus", amount = 4},
+    {type = "item", name = "wood-fungus", amount = 4,reset_freshness_on_craft = true,},
   },
   order="dd",
   allow_productivity = true
@@ -162,7 +162,7 @@ local stone_bacteria_kickstart_recipe = {
     {icon = "__Gleba-more-bacteria__/graphics/icons/stone-bact-64.png", icon_size = 64},
   },
   subgroup = "paulsmod-bacterial-cultures",
-  categories = {"organic"},
+  categories = {"organic","crafting"},
   enabled = false,
   energy_required = 1,
   surface_conditions = {
@@ -173,7 +173,7 @@ local stone_bacteria_kickstart_recipe = {
     {type = "item", name = "yumako-mash", amount = 6},
   },
   results = {
-    {type = "item", name = "stone-bacteria", amount = 1, independent_probability = 0.1},
+    {type = "item", name = "stone-bacteria", amount = 1, independent_probability = 0.1,reset_freshness_on_craft = true,},
     {type = "item", name = "spoilage", amount = 2},
   },
   order="ee",
@@ -196,7 +196,7 @@ local stone_bacteria_cultivation_recipe = {
     {type = "fluid", name = "holmium-solution", amount = 1},
   },
   results = {
-    {type = "item", name = "stone-bacteria", amount = 4},
+    {type = "item", name = "stone-bacteria", amount = 4,reset_freshness_on_craft = true,},
   },
   allow_productivity = true,
   order="ff"
@@ -225,7 +225,7 @@ local iron_bacteria_aquilo_cultivation_recipe = {
     {type = "fluid", name = "lithium-brine", amount = 10},
   },
   results = {
-    {type = "item", name = "iron-bacteria", amount = 4},
+    {type = "item", name = "iron-bacteria", amount = 4,reset_freshness_on_craft = true,},
   },
   allow_productivity = true,
   order="gg",
@@ -259,8 +259,8 @@ local extremophiles_technology = {
 local wood_fungus_cultivation_technology = {
   type = "technology",
   name = "paulsmod-wood-fungus-cultivation",
-  icon = "__space-age__/graphics/technology/bacteria-cultivation.png",
-  icon_size = 256,
+  icon = "__Gleba-more-bacteria__/graphics/icons/Fungus.png",
+  icon_size = 512,
   effects = {
     {type = "unlock-recipe", recipe = "wood-fungus-kickstart"},
     {type = "unlock-recipe", recipe = "wood-fungus-cultivation"},
@@ -282,8 +282,8 @@ local wood_fungus_cultivation_technology = {
 local coal_bacteria_cultivation_technology = {
   type = "technology",
   name = "paulsmod-coal-bacteria-cultivation",
-  icon = "__space-age__/graphics/technology/bacteria-cultivation.png",
-  icon_size = 256,
+  icon = "__Gleba-more-bacteria__/graphics/icons/coal-bact2.png",
+  icon_size = 506,
   effects = {
     {type = "unlock-recipe", recipe = "coal-bacteria"},
     {type = "unlock-recipe", recipe = "coal-bacteria-cultivation"},
@@ -306,8 +306,8 @@ local coal_bacteria_cultivation_technology = {
 local stone_bacteria_cultivation_technology = {
   type = "technology",
   name = "paulsmod-stone-bacteria-cultivation",
-  icon = "__space-age__/graphics/technology/bacteria-cultivation.png",
-  icon_size = 256,
+  icon = "__Gleba-more-bacteria__/graphics/icons/stone-bact2.png",
+  icon_size = 506,
   effects = {
     {type = "unlock-recipe", recipe = "stone-bacteria-kickstart"},
     {type = "unlock-recipe", recipe = "stone-bacteria"},

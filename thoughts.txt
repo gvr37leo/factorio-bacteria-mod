@@ -22,3 +22,10 @@ transporting and keeping bacteria/pentapod eggs alive between planets is an inte
 maybe you can make legendary bacteria and use those to turn the science pack legendary
 
 somehow encompass bacteria into the base science recipes
+
+
+/c game.player.teleport({0,0}, "vulcanus")
+/c game.player.teleport({0,0}, "fulgora")
+/c game.player.teleport({0,0}, "aquilo")
+/c game.player.teleport({0,0}, "gleba")
+/c game.player.teleport({0,0}, "nauvis")
