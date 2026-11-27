@@ -1,0 +1,9 @@
+{
+  "name": "paulsmod",
+  "version": "0.1.0",
+  "title": "paulsmod",
+  "author": "Paul",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1", "space-age >= 2.1"],
+  "description": "Adds a custom item and recipe."
+}
