@@ -1,9 +1,9 @@
 {
-  "name": "paulsmod",
+  "name": "Gleba-more-bacteria",
   "version": "0.1.0",
-  "title": "paulsmod",
+  "title": "Gleba more bacteria",
   "author": "Paul",
   "factorio_version": "2.1",
   "dependencies": ["base >= 2.1", "space-age >= 2.1"],
-  "description": "Adds a custom item and recipe."
+  "description": "Adds more bacteria to Gleba and gives more reasons to use the biochamber on other planets"
 }
