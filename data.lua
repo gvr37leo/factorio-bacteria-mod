@@ -79,6 +79,7 @@ local coal_bacteria_cultivation_recipe = {
   name = "coal-bacteria-cultivation",
   localised_name = {"recipe-name.coal-bacteria-cultivation"},
   icons = {
+    {icon = "__Gleba-more-bacteria__/graphics/icons/arrow64.png", icon_size = 64},
     {icon = "__Gleba-more-bacteria__/graphics/icons/coal-bact-64.png", icon_size = 64},
   },
   subgroup = "paulsmod-bacterial-cultures",
@@ -132,7 +133,8 @@ local wood_fungus_cultivation_recipe = {
   name = "wood-fungus-cultivation",
   localised_name = {"recipe-name.wood-fungus"},
   icons = {
-    {icon = "__Gleba-more-bacteria__/graphics/icons/wood-fungus-64.png", icon_size = 64},
+    {icon = "__Gleba-more-bacteria__/graphics/icons/arrow64.png", icon_size = 64},
+    {icon = "__Gleba-more-bacteria__/graphics/icons/wood-fungus-64.png", icon_size = 64,scale = 0.45, shift = {0, 0},},
   },
   subgroup = "paulsmod-bacterial-cultures",
   categories = {"organic"},
@@ -183,6 +185,7 @@ local stone_bacteria_cultivation_recipe = {
   name = "stone-bacteria",
   localised_name = {"recipe-name.stone-bacteria"},
   icons = {
+    {icon = "__Gleba-more-bacteria__/graphics/icons/arrow64.png", icon_size = 64},
     {icon = "__Gleba-more-bacteria__/graphics/icons/stone-bact-64.png", icon_size = 64},
   },
   categories = {"electromagnetics"},
@@ -205,7 +208,10 @@ local iron_bacteria_aquilo_cultivation_recipe = {
   name = "iron-bacteria-cultivation-aquilo",
   localised_name = {"recipe-name.iron-bacteria-cultivation-aquilo"},
   icons = {
-    {icon = "__space-age__/graphics/icons/iron-bacteria-cultivation.png", icon_size = 64},
+    {icon = "__space-age__/graphics/icons/aquilo.png", icon_size = 64,},
+    {icon = "__space-age__/graphics/icons/iron-bacteria-cultivation.png", icon_size = 64,
+        scale = 0.45, shift = {0, 0},
+    },
   },
   subgroup = "paulsmod-bacterial-cultures",
   categories = {"organic"},
