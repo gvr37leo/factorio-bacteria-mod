@@ -3,7 +3,6 @@ local coal_bacteria = table.deepcopy(data.raw.item["iron-bacteria"])
 coal_bacteria.name = "coal-bacteria"
 coal_bacteria.localised_name = {"item-name.coal-bacteria"}
 coal_bacteria.localised_description = {"item-description.coal-bacteria"}
-coal_bacteria.spoil_ticks = 60
 coal_bacteria.spoil_result = "coal"
 coal_bacteria.icons = {
   {icon = "__paulsmod__/graphics/icons/coal-bacteria.png", icon_size = 64},
@@ -33,6 +32,13 @@ stone_bacteria.icons = {
 stone_bacteria.icon = nil
 stone_bacteria.icon_size = nil
 
+local bacteria_recipe_subgroup = {
+  type = "item-subgroup",
+  name = "paulsmod-bacterial-cultures",
+  group = "intermediate-products",
+  order = "zz",
+}
+
 local coal_bacteria_recipe = {
   type = "recipe",
   name = "coal-bacteria",
@@ -40,6 +46,7 @@ local coal_bacteria_recipe = {
   icons = {
     {icon = "__paulsmod__/graphics/icons/coal-bacteria.png", icon_size = 64},
   },
+  subgroup = "paulsmod-bacterial-cultures",
   categories = {"organic"},
   enabled = true,
   energy_required = 4,
@@ -63,7 +70,7 @@ local coal_bacteria_cultivation_recipe = {
   icons = {
     {icon = "__paulsmod__/graphics/icons/coal-bacteria.png", icon_size = 64},
   },
-  subgroup = "intermediate-product",
+  subgroup = "paulsmod-bacterial-cultures",
   categories = {"organic"},
   enabled = true,
   energy_required = 1,
@@ -88,7 +95,7 @@ local wood_fungus_kickstart_recipe = {
   icons = {
     {icon = "__paulsmod__/graphics/icons/wood-fungus.png", icon_size = 64},
   },
-  subgroup = "intermediate-product",
+  subgroup = "paulsmod-bacterial-cultures",
   categories = {"organic"},
   enabled = true,
   energy_required = 1,
@@ -113,6 +120,7 @@ local wood_fungus_cultivation_recipe = {
   icons = {
     {icon = "__paulsmod__/graphics/icons/wood-fungus.png", icon_size = 64},
   },
+  subgroup = "paulsmod-bacterial-cultures",
   categories = {"organic"},
   enabled = true,
   energy_required = 4,
@@ -121,7 +129,7 @@ local wood_fungus_cultivation_recipe = {
   },
   ingredients = {
     {type = "item", name = "wood-fungus", amount = 1},
-    {type = "item", name = "wood", amount = 1},
+    {type = "item", name = "wood", amount = 4},
   },
   results = {
     {type = "item", name = "wood-fungus", amount = 4},
@@ -136,7 +144,7 @@ local stone_bacteria_kickstart_recipe = {
   icons = {
     {icon = "__paulsmod__/graphics/icons/stone-bacteria.png", icon_size = 64},
   },
-  subgroup = "intermediate-product",
+  subgroup = "paulsmod-bacterial-cultures",
   categories = {"organic"},
   enabled = true,
   energy_required = 1,
@@ -178,6 +186,10 @@ local iron_bacteria_aquilo_cultivation_recipe = {
   type = "recipe",
   name = "iron-bacteria-cultivation-aquilo",
   localised_name = {"recipe-name.iron-bacteria-cultivation-aquilo"},
+  icons = {
+    {icon = "__space-age__/graphics/icons/iron-bacteria-cultivation.png", icon_size = 64},
+  },
+  subgroup = "paulsmod-bacterial-cultures",
   categories = {"organic"},
   enabled = true,
   energy_required = 4,
@@ -195,6 +207,7 @@ local iron_bacteria_aquilo_cultivation_recipe = {
 }
 
 data:extend({
+  bacteria_recipe_subgroup,
   coal_bacteria,
   wood_fungus,
   stone_bacteria,
